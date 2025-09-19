@@ -1,0 +1,673 @@
+/* Custom Color Variables */
+:root {
+    --vintage-burgundy: #B44840;
+    --vintage-cream: #FFFAF0;
+    --vintage-gold: #D8948A;
+    --vintage-brown: #A26769;
+    --vintage-black: #2C2C2C;
+    --vintage-gray: #666;
+    --paper-white: #FFFAF0;
+    --sepia-tone: #FFFAF0;
+    --vintage-shadow: rgba(180, 72, 64, 0.15);
+    --vintage-shadow-dark: rgba(180, 72, 64, 0.25);
+    --border-color: #D8948A;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    line-height: 1.7;
+    color: var(--vintage-black);
+    background: var(--sepia-tone);
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(212, 165, 116, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(107, 44, 62, 0.03) 0%, transparent 50%);
+    min-height: 100vh;
+    text-align: justify;
+    hyphens: auto;
+    word-break: break-word;
+}
+
+/* Vintage Magazine Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* Column break protection */
+.intro-card p,
+.step-content p,
+.instruction-list li,
+.materials-list li,
+.step-content h3 {
+    -webkit-column-break-inside: avoid;
+    break-inside: avoid-column;
+}
+
+/* Magazine-style drop cap for intro */
+.intro-card p:first-of-type::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    float: left;
+    margin: 0.1em 0.1em 0 0;
+    color: var(--vintage-burgundy);
+    text-shadow: 2px 2px 0 var(--vintage-gold);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Vintage Magazine Header */
+.header {
+    background: var(--paper-white);
+    padding: 3rem 0 2rem;
+    text-align: center;
+    border-bottom: 3px double var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 2px;
+    background: var(--vintage-gold);
+    box-shadow: 0 10px 0 var(--vintage-gold), 0 -10px 0 var(--vintage-gold);
+}
+
+.header::after {
+    content: '✦';
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--vintage-gold);
+    font-size: 1.5rem;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--vintage-burgundy);
+    text-shadow: 1px 1px 0 var(--vintage-gold);
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 6px;
+    text-transform: lowercase;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--vintage-gray);
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 1rem;
+}
+
+/* Vintage Magazine Content */
+.main-content {
+    padding: 4rem 0;
+    background: var(--paper-white);
+    position: relative;
+}
+
+.main-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 48px,
+        rgba(212, 165, 116, 0.08) 48px,
+        rgba(212, 165, 116, 0.08) 50px
+    );
+    pointer-events: none;
+}
+
+/* Introduction Section */
+.intro-section {
+    margin-bottom: 3rem;
+}
+
+.intro-card {
+    background: var(--vintage-cream);
+    padding: 3rem 2.5rem;
+    border: 2px solid var(--border-color);
+    text-align: left;
+    box-shadow: inset 0 0 20px rgba(212, 165, 116, 0.1), 0 4px 12px var(--vintage-shadow);
+    position: relative;
+    margin: 0 2rem;
+    column-count: 2;
+    column-gap: 2.5rem;
+    column-rule: 1px solid var(--vintage-gold);
+    orphans: 3;
+    widows: 3;
+}
+
+@media (max-width: 768px) {
+    .intro-card {
+        column-count: 1;
+    }
+}
+
+.intro-card::before {
+    content: '“';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 4rem;
+    color: var(--vintage-gold);
+    line-height: 1;
+}
+
+.intro-card::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--vintage-gold), transparent, var(--vintage-gold));
+}
+
+.intro-icon {
+    font-size: 3rem;
+    color: var(--vintage-burgundy);
+    margin-bottom: 1rem;
+}
+
+.intro-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--vintage-black);
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.intro-card p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Tutorial Section */
+.tutorial-section {
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: var(--vintage-burgundy);
+    margin-bottom: 3rem;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: var(--vintage-gold);
+}
+
+.section-title::after {
+    content: '♦';
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--vintage-gold);
+    font-size: 1.2rem;
+}
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.step-card {
+    background: var(--vintage-cream);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: 2px 4px 8px var(--vintage-shadow);
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--vintage-burgundy);
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.step-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-top: 20px solid var(--vintage-gold);
+}
+
+.step-card:hover {
+    border-left-color: var(--vintage-gold);
+    box-shadow: inset 2px 0 4px rgba(212, 165, 116, 0.2), 4px 6px 12px var(--vintage-shadow-dark);
+    background: linear-gradient(90deg, rgba(212, 165, 116, 0.08), var(--vintage-cream));
+}
+
+.step-card:nth-child(even) {
+    border-left-color: var(--vintage-gold);
+}
+
+.step-header {
+    background: var(--vintage-burgundy);
+    padding: 1.5rem;
+    color: var(--paper-white);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.step-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--vintage-gold) 0px,
+        var(--vintage-gold) 10px,
+        var(--vintage-brown) 10px,
+        var(--vintage-brown) 20px
+    );
+}
+
+.step-card:nth-child(even) .step-header {
+    background: var(--vintage-brown);
+    color: var(--paper-white);
+}
+
+.step-number {
+    background: var(--vintage-cream);
+    color: var(--vintage-burgundy);
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--vintage-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    box-shadow: 0 2px 6px var(--vintage-shadow);
+}
+
+.step-card:nth-child(even) .step-number {
+    color: var(--vintage-brown);
+    border-color: var(--vintage-brown);
+}
+
+.step-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.step-content {
+    padding: 2rem;
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--vintage-gold);
+    orphans: 2;
+    widows: 2;
+}
+
+@media (max-width: 768px) {
+    .step-content {
+        column-count: 1;
+    }
+}
+
+.step-content p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--vintage-black);
+}
+
+.materials-list,
+.instruction-list {
+    list-style: none;
+    padding: 0;
+}
+
+.materials-list li,
+.instruction-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.materials-list li:last-child,
+.instruction-list li:last-child {
+    border-bottom: none;
+}
+
+.materials-list i {
+    color: var(--vintage-burgundy);
+    font-size: 0.9rem;
+}
+
+.instruction-list li::before {
+    content: "→";
+    color: var(--vintage-gold);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Tips Section */
+.tips-section {
+    background: var(--paper-white);
+    padding: 2.5rem;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 12px var(--vintage-shadow);
+    position: relative;
+}
+
+.tips-section::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 20px;
+    right: 20px;
+    height: 3px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--vintage-gold) 0px,
+        var(--vintage-gold) 8px,
+        transparent 8px,
+        transparent 16px
+    );
+}
+
+.tips-section h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    color: var(--vintage-black);
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.tips-section i {
+    color: var(--vintage-gold);
+    margin-right: 0.5rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.tip-card {
+    background: var(--vintage-burgundy);
+    color: var(--paper-white);
+    padding: 1.5rem;
+    border: 1px solid var(--vintage-gold);
+    text-align: center;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.tip-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--vintage-gold);
+}
+
+.tip-card:hover {
+    border-color: var(--vintage-gold);
+    box-shadow: inset 0 2px 4px rgba(212, 165, 116, 0.3), 2px 4px 8px var(--vintage-shadow-dark);
+}
+
+.tip-card:nth-child(even) {
+    background: var(--vintage-cream);
+    color: var(--vintage-black);
+    border-color: var(--vintage-burgundy);
+}
+
+.tip-card:nth-child(even)::before {
+    background: var(--vintage-burgundy);
+}
+
+.tip-card i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: inherit;
+}
+
+.tip-card h4 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Footer Styles */
+.footer {
+    background: var(--vintage-black);
+    color: var(--paper-white);
+    padding: 3rem 0 1rem;
+    margin-top: 3rem;
+    border-top: 3px double var(--vintage-gold);
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.sketchbook-section {
+    position: relative;
+    margin-bottom: 2rem;
+    display: inline-block;
+}
+
+.sketchbook-image {
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.sketchbook-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.handwritten {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2rem;
+    color: var(--vintage-black);
+    text-shadow: 1px 1px 2px rgba(212, 165, 116, 0.8);
+    transform: rotate(-5deg);
+    opacity: 0.8;
+}
+
+.footer-info {
+    border-top: 1px solid #555;
+    padding-top: 1rem;
+    opacity: 0.8;
+}
+
+/* Progress Bar */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--vintage-gold);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    .intro-card,
+    .step-content,
+    .tips-section {
+        padding: 1.5rem;
+    }
+    
+    .step-header {
+        padding: 1rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sketchbook-image {
+        max-width: 250px;
+    }
+    
+    .handwritten {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .step-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .step-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .intro-card,
+    .step-content,
+    .tips-section {
+        padding: 1rem;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Print Styles */
+@media print {
+    .progress-container {
+        display: none;
+    }
+    
+    .step-card {
+        page-break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+    
+    body {
+        background: white;
+        text-align: left;
+    }
+    
+    .header {
+        background: var(--vintage-cream);
+        color: var(--vintage-black);
+    }
+    
+    .intro-card,
+    .step-content {
+        column-count: 1;
+    }
+}
